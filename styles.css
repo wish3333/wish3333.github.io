@@ -1,0 +1,210 @@
+/* wish3333 tools — hub stylesheet.
+ * One file, no framework, no web fonts, no third-party requests.
+ * The three tool colours match each site's own accent so the cards read as
+ * part of the same family.
+ */
+
+:root {
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --bg: #f7f8fa;
+  --card: #ffffff;
+  --mail: #0d9488;
+  --fba: #0f766e;
+  --sign: #2b46e0;
+  --radius: 16px;
+  --max: 1060px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 8px; z-index: 10;
+}
+.skip:focus { left: 12px; top: 12px; }
+
+/* ---------- header ---------- */
+
+.site-head {
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, .82);
+  backdrop-filter: saturate(160%) blur(8px);
+}
+
+.bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 64px; flex-wrap: wrap;
+}
+
+.wordmark {
+  font-weight: 800; letter-spacing: -.02em; font-size: 19px;
+  text-decoration: none; color: var(--ink);
+}
+.wordmark .dot { color: var(--fba); }
+
+.nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.nav a {
+  font-size: 14.5px; color: var(--ink-2); text-decoration: none;
+  padding: 6px 0; border-bottom: 1px solid transparent;
+}
+.nav a:hover, .nav a:focus-visible { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* ---------- hero ---------- */
+
+.hero { padding: 72px 0 40px; }
+
+.eyebrow {
+  margin: 0 0 14px; font-size: 13px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--fba);
+}
+
+.hero h1 {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 5.2vw, 3.15rem);
+  line-height: 1.08; letter-spacing: -.03em; font-weight: 800;
+  max-width: 16ch;
+}
+
+.lead {
+  margin: 0; max-width: 62ch; font-size: clamp(1rem, 1.7vw, 1.15rem);
+  color: var(--ink-2);
+}
+
+/* ---------- tool cards ---------- */
+
+.tools { padding: 10px 0 56px; }
+.tools .wrap {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  align-items: stretch;
+}
+
+.tool {
+  display: flex; flex-direction: column;
+  background: var(--card); border: 1px solid var(--line);
+  border-top: 3px solid var(--accent, var(--ink));
+  border-radius: var(--radius);
+  padding: 26px 24px 24px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.tool:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, .09);
+}
+
+.tool--mail { --accent: var(--mail); }
+.tool--fba  { --accent: var(--fba); }
+.tool--sign { --accent: var(--sign); }
+
+.tool .num {
+  margin: 0 0 14px; font-size: 12px; font-weight: 700;
+  letter-spacing: .1em; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tool .kind {
+  margin: 0 0 6px; font-size: 12.5px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--accent);
+}
+
+.tool h2 {
+  margin: 0 0 12px; font-size: 1.55rem; letter-spacing: -.02em; font-weight: 800;
+}
+
+.tool .what { margin: 0 0 12px; color: var(--ink-2); font-size: 15.5px; }
+
+.tool .detail {
+  margin: 0 0 22px; color: var(--muted); font-size: 14px;
+  border-left: 2px solid var(--line); padding-left: 12px;
+}
+
+.tool .go {
+  margin-top: auto; display: inline-flex; align-items: center; gap: 8px;
+  align-self: flex-start; text-decoration: none;
+  font-weight: 700; font-size: 15px; color: var(--accent);
+  padding: 10px 2px; border-bottom: 2px solid transparent;
+}
+.tool .go:hover, .tool .go:focus-visible { border-bottom-color: var(--accent); }
+.tool .go span { transition: transform .18s ease; }
+.tool .go:hover span { transform: translateX(3px); }
+
+/* ---------- common strip ---------- */
+
+.common { padding: 0 0 64px; }
+
+.common h2 {
+  margin: 0 0 20px; font-size: 1.05rem; font-weight: 800;
+  letter-spacing: .02em; text-transform: uppercase; color: var(--muted);
+}
+
+.pledges {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 14px 28px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.pledges li {
+  position: relative; padding-left: 26px; font-size: 15px; color: var(--ink-2);
+}
+.pledges li::before {
+  content: ""; position: absolute; left: 0; top: 8px;
+  width: 12px; height: 7px;
+  border-left: 2.5px solid var(--fba); border-bottom: 2.5px solid var(--fba);
+  transform: rotate(-45deg);
+}
+.pledges strong { color: var(--ink); }
+
+/* ---------- footer ---------- */
+
+.site-foot {
+  border-top: 1px solid var(--line); background: #fff;
+  padding: 28px 0 40px;
+}
+
+.foot {
+  display: grid; gap: 14px;
+  grid-template-columns: 1fr;
+}
+
+.fine { margin: 0; font-size: 13px; color: var(--muted); max-width: 66ch; }
+
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.foot-links a { font-size: 13px; color: var(--ink-2); text-decoration: none; }
+.foot-links a:hover, .foot-links a:focus-visible { color: var(--ink); text-decoration: underline; }
+
+@media (min-width: 760px) {
+  .foot { grid-template-columns: 1.4fr 1fr; align-items: start; }
+  .foot-links { justify-content: flex-end; }
+}
+
+@media (max-width: 430px) {
+  .hero { padding-top: 48px; }
+  .nav { gap: 14px; }
+  .nav a { font-size: 13.5px; }
+  .tool { padding: 22px 18px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tool, .tool .go span { transition: none; }
+  .tool:hover { transform: none; }
+}
