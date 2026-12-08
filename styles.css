@@ -80,7 +80,7 @@ a { color: inherit; }
   margin: 0 0 18px;
   font-size: clamp(2rem, 5.2vw, 3.15rem);
   line-height: 1.08; letter-spacing: -.03em; font-weight: 800;
-  max-width: 30ch;
+  max-width: 42ch;
   text-wrap: balance;
 }
 
