@@ -1,6 +1,6 @@
 /* wish3333 tools — hub stylesheet.
  * One file, no framework, no web fonts, no third-party requests.
- * The three tool colours match each site's own accent so the cards read as
+ * The four tool colours match each site's own accent so the cards read as
  * part of the same family.
  */
 
@@ -14,6 +14,7 @@
   --mail: #0d9488;
   --fba: #0f766e;
   --sign: #2b46e0;
+  --seoul: #b0603c;
   --radius: 16px;
   --max: 1060px;
 }
@@ -79,7 +80,7 @@ a { color: inherit; }
   margin: 0 0 18px;
   font-size: clamp(2rem, 5.2vw, 3.15rem);
   line-height: 1.08; letter-spacing: -.03em; font-weight: 800;
-  max-width: 16ch;
+  max-width: 20ch;
 }
 
 .lead {
@@ -92,8 +93,12 @@ a { color: inherit; }
 .tools { padding: 10px 0 56px; }
 .tools .wrap {
   display: grid; gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: 1fr;
   align-items: stretch;
+}
+
+@media (min-width: 720px) {
+  .tools .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .tool {
@@ -114,6 +119,7 @@ a { color: inherit; }
 .tool--mail { --accent: var(--mail); }
 .tool--fba  { --accent: var(--fba); }
 .tool--sign { --accent: var(--sign); }
+.tool--seoul { --accent: var(--seoul); }
 
 .tool .num {
   margin: 0 0 14px; font-size: 12px; font-weight: 700;
