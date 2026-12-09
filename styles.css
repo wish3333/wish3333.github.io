@@ -197,6 +197,17 @@ a { color: inherit; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .foot-links a { font-size: 13px; color: var(--ink-2); text-decoration: none; }
 .foot-links a:hover, .foot-links a:focus-visible { color: var(--ink); text-decoration: underline; }
+.fine + .fine { margin-top: 10px; }
+
+/* disclosures page */
+.legal-page { padding: 0 0 64px; }
+.legal-page h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); margin: 40px 0 14px; }
+.legal-page h2:first-child { margin-top: 0; }
+.legal-page p { color: var(--ink-2); font-size: 15.5px; line-height: 1.7; margin: 0 0 14px; max-width: 76ch; }
+.legal-page li { color: var(--ink-2); font-size: 15px; line-height: 1.65; margin-bottom: 10px; }
+.legal-page ul { margin: 0 0 16px; padding-left: 20px; max-width: 76ch; }
+.legal-page a { color: var(--ink); text-underline-offset: 2px; }
+.legal-page .note { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 
 @media (min-width: 760px) {
   .foot { grid-template-columns: 1.4fr 1fr; align-items: start; }
